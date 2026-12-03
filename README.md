@@ -17,7 +17,7 @@ npm run dev        # http://localhost:5173, updates live as you edit
 | Name, headline, experience, education, skills, languages, interests, the CV text | `src/data/resume.json` (a Reactive Resume export) |
 | Tagline, photo, PDF link, project tiles with videos | `src/data/site.json` |
 | Videos, posters, photo | `public/media/` |
-| tp3 logo (sources) | `public/logo/`. The icons and link-preview image made from it: `public/favicon.ico`, `apple-touch-icon.png`, `og-image.png` |
+| tp3 logo (sources, not published) | `design/logo/`. The icons and link-preview image made from `tp3_high_square_full.png`: `public/favicon.ico`, `apple-touch-icon.png`, `og-image.png` |
 | Look and feel | `src/styles.css` |
 | MonoMix, your own font | `public/fonts/monomix/` |
 | Contact link icons (Bootstrap Icons, MIT) | `src/components/Icons.jsx` |
