@@ -82,6 +82,20 @@ over these. The Chinese and Korean layers were left out; if the site ever needs 
 `@font-face` rules from the pack's `mono-mix.css` into `monomix.css` along with their files, and add
 `'MonoMix CJK', 'MonoMix KR'` to `--mono`.
 
+### Colours
+
+Visitors can pick between two palettes with the two swatches next to the contact links. The choice
+is saved in their browser. Light or dark still follows their system setting.
+
+- **Green** (the default): the variables at the top of `src/styles.css`.
+- **Logo colours**: the tp3 logo's violet `#07001e` and yellow `#ffff1c`, in the "Logo palette" section
+  at the end of `src/styles.css`. The violet is the ink, the dark theme's background and the tile colour.
+  The yellow is used only where it stays readable: tile labels, the dark theme's labels, the highlight
+  behind "now", selected text, and the buttons, which use the logo's own pairing.
+
+To make the logo colours the default, set `DEFAULT` to `'tp3'` in `src/components/PaletteSwitch.jsx`
+and add `data-palette="tp3"` to `<html>` in `index.html`.
+
 ## Deploy
 
 Push to `main` and the GitHub Action deploys. `npm run deploy` still works from your machine too.

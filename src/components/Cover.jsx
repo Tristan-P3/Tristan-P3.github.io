@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 
 // Animated cover for projects without footage: a small network of nodes with signals travelling
-// along the links. The layout and hue are derived from the project name, so each project gets
-// its own cover and it never changes between visits.
+// along the links. The layout and its shade (--t, which styles.css turns into a hue for the current
+// palette) are derived from the project name, so each project gets its own cover and it never changes.
 export default function Cover({ seed }) {
-	const { nodes, edges, hue } = useMemo(() => network(seed), [seed]);
+	const { nodes, edges, t } = useMemo(() => network(seed), [seed]);
 	return (
-		<div className="cover" style={{ '--h': hue }}>
+		<div className="cover" style={{ '--t': t }}>
 			<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 				{edges.map((e, i) => (
 					<line key={`e${i}`} className="cover-edge" x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} />
@@ -92,5 +92,5 @@ function network(seed) {
 		n.r += 1.2;
 	});
 
-	return { nodes, edges, hue: Math.round(140 + rand() * 70) };
+	return { nodes, edges, t: Math.round(rand() * 1000) / 1000 };
 }

@@ -18,6 +18,13 @@
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content="tp3 logo" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<!-- The colour palette picked with the swatches (PaletteSwitch.jsx), applied before the page is drawn. -->
+		<script>
+			try {
+				const palette = localStorage.getItem('palette');
+				if (palette) document.documentElement.dataset.palette = palette;
+			} catch {}
+		</script>
 		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<!-- MonoMix, Tristan's own monospace (public/fonts/monomix). Only the regular weight is used above the fold. -->

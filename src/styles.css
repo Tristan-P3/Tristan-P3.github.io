@@ -1,4 +1,8 @@
 :root {
+	/* The two colours of the tp3 logo: the swatch and the logo palette at the end of this file. */
+	--violet: #07001e;
+	--yellow: #ffff1c;
+
 	--bg: #f6f5f1;
 	--surface: #fffefb;
 	--text: #1c1e1b;
@@ -190,7 +194,11 @@ img, video {
 	white-space: nowrap;
 }
 .timeline dt.now {
+	justify-self: start;
+	margin-inline: -3px;
+	padding-inline: 3px;
 	color: var(--accent);
+	background: linear-gradient(transparent 46%, var(--mark, transparent) 46% 84%, transparent 84%);
 }
 .cv-button {
 	display: inline-flex;
@@ -214,13 +222,20 @@ img, video {
 	transform: translateY(-1px);
 }
 
-/* ---------- Contact links ---------- */
-.links {
+/* ---------- Contact links, and the colour switch beside them ---------- */
+.side-foot {
 	margin-top: auto;
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
 	gap: 10px 24px;
 	padding-top: clamp(16px, 4vh, 32px);
+}
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 24px;
 	font-size: 13px;
 }
 .links a {
@@ -239,6 +254,49 @@ img, video {
 }
 .links a:hover svg {
 	transform: translateY(-1px);
+}
+/* Two swatches: green (the default) and the logo's violet and yellow (see PaletteSwitch.jsx). */
+.palette {
+	display: flex;
+	margin-right: -4px;
+}
+.swatch {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: pointer;
+}
+.swatch::before {
+	content: '';
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%);
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+.swatch:hover::before {
+	transform: scale(1.15);
+}
+.swatch[aria-pressed='true']::before {
+	box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text);
+}
+.swatch:focus-visible {
+	border-radius: 50%;
+	outline-offset: 0;
+}
+.swatch-green {
+	--a: #2e6a4d;
+	--b: #a9dcbf;
+}
+.swatch-tp3 {
+	--a: var(--violet);
+	--b: var(--yellow);
 }
 
 /* ---------- Panels ---------- */
@@ -622,6 +680,7 @@ img, video {
 
 /* Generated cover: a small network with signals running along it (see Cover.jsx). */
 .cover {
+	--h: calc(140 + var(--t) * 70);
 	background:
 		radial-gradient(120% 90% at 85% 0%, hsl(var(--h) 45% 22%) 0%, transparent 60%),
 		radial-gradient(90% 80% at 0% 100%, hsl(calc(var(--h) + 30) 40% 15%) 0%, transparent 70%),
@@ -710,7 +769,7 @@ img, video {
 }
 .tower-light {
 	fill: hsl(38 55% 62%);
-	opacity: 0.45;
+	opacity: var(--tower-lit, 0.45);
 	animation: tower-flicker 7s ease-in-out infinite;
 }
 .tower-fog {
@@ -738,10 +797,10 @@ img, video {
 @keyframes tower-flicker {
 	0%,
 	100% {
-		opacity: 0.45;
+		opacity: var(--tower-lit, 0.45);
 	}
 	44% {
-		opacity: 0.12;
+		opacity: var(--tower-dim, 0.12);
 	}
 	50% {
 		opacity: 0.5;
@@ -820,7 +879,7 @@ img, video {
 	/* --s: characters before this line, --n: its length. */
 	width: calc(clamp(0, var(--typed) - var(--s), var(--n)) * 1ch);
 	border-right: 0.55em solid
-		rgb(255 255 255 / calc(0.75 * clamp(0, var(--typed) - var(--s) + 1, 1) * clamp(0, var(--s) + var(--n) - var(--typed), 1)));
+		rgb(var(--caret, 255 255 255) / calc(0.75 * clamp(0, var(--typed) - var(--s) + 1, 1) * clamp(0, var(--s) + var(--n) - var(--typed), 1)));
 }
 .chat-query .chat-gutter {
 	animation: chat-query-gutter 10s step-end infinite;
@@ -1054,7 +1113,7 @@ html:has(.modal[open]) {
 		order: 2;
 		margin-top: 22px;
 	}
-	.links {
+	.side-foot {
 		order: 3;
 		margin-top: 0;
 		padding-top: 16px;
@@ -1085,7 +1144,7 @@ html:has(.modal[open]) {
 		grid-column: 2;
 		align-self: end;
 	}
-	.links {
+	.side-foot {
 		grid-column: 2;
 		align-self: start;
 	}
@@ -1120,4 +1179,153 @@ html:has(.modal[open]) {
 	.name {
 		font-size: clamp(28px, 2.6vw, 34px);
 	}
+}
+
+/* ---------- Logo palette: the tp3 logo's violet and yellow ----------
+   Chosen with the swatches beside the contact links, which set data-palette="tp3" on <html>
+   (PaletteSwitch.jsx). The violet is the ink, and the dark theme's background; the yellow is used
+   sparingly, only where it reads: on violet, or behind violet text. */
+:root[data-palette='tp3'] {
+	--text: var(--violet);
+	--text-2: #423d58;
+	--muted: #6c6880;
+	--line: #e3e0e4;
+	--accent: #3b2c9e; /* the logo violet, lifted so it reads as a colour on paper */
+	--accent-soft: #ebe8f7;
+	/* The logo's own colour pair, for the buttons. */
+	--brand-bg: var(--violet);
+	--brand-fg: var(--yellow);
+	--brand-hover: var(--accent);
+	/* Highlighter behind "now" in the timeline. */
+	--mark: var(--yellow);
+}
+@media (prefers-color-scheme: dark) {
+	:root[data-palette='tp3'] {
+		--bg: var(--violet);
+		--surface: #0e0727;
+		--text: #edebf5;
+		--text-2: #c8c4da;
+		--muted: #8d88a6;
+		--line: #231b40;
+		--accent: var(--yellow);
+		--accent-soft: #1b1338;
+		--brand-bg: var(--yellow);
+		--brand-fg: var(--violet);
+		--brand-hover: #ffffa6;
+		--mark: transparent;
+	}
+	/* Tiles sit on the same violet as the page, so they get a hairline edge. */
+	[data-palette='tp3'] .tile {
+		outline: 1px solid rgb(255 255 255 / 0.07);
+		outline-offset: -1px;
+	}
+}
+[data-palette='tp3'] ::selection {
+	background: var(--yellow);
+	color: var(--violet);
+}
+[data-palette='tp3'] .cv-button:hover {
+	border-color: var(--brand-bg);
+	background: var(--brand-bg);
+	color: var(--brand-fg);
+}
+[data-palette='tp3'] .cv-button:hover svg {
+	color: inherit;
+}
+[data-palette='tp3'] .button {
+	background: var(--brand-bg);
+	color: var(--brand-fg);
+}
+[data-palette='tp3'] .button:hover {
+	background: var(--brand-hover);
+}
+
+/* Tiles and dialogs */
+[data-palette='tp3'] .tile,
+[data-palette='tp3'] .details-media {
+	background: var(--violet);
+}
+[data-palette='tp3'] :is(.tile-media, .tile .cover, .tile .chat-cover, .tile .tower-cover)::after {
+	background: linear-gradient(to top, rgb(7 0 30 / 0.92) 0%, rgb(7 0 30 / 0.5) 42%, rgb(7 0 30 / 0) 72%);
+}
+[data-palette='tp3'] .tile .eyebrow {
+	color: var(--yellow);
+}
+[data-palette='tp3'] .modal::backdrop {
+	background: rgb(7 0 30 / 0.55);
+}
+html[data-palette='tp3']:has(.modal[open]) {
+	background: color-mix(in srgb, var(--bg) 45%, var(--violet));
+}
+
+/* Covers */
+[data-palette='tp3'] .chat-cover {
+	background:
+		radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 0) 0 0 / 16px 16px,
+		radial-gradient(110% 90% at 90% 0%, hsl(254 70% 24%) 0%, transparent 62%),
+		linear-gradient(160deg, hsl(254 75% 10%), var(--violet));
+}
+[data-palette='tp3'] .chat-lines {
+	--caret: 255 255 28;
+}
+[data-palette='tp3'] :is(.chat-gutter, .chat-kw) {
+	color: var(--yellow);
+}
+[data-palette='tp3'] .chat-answer {
+	color: #cfc7ff;
+}
+[data-palette='tp3'] .chat-label {
+	color: #b9abff;
+}
+[data-palette='tp3'] :is(.chat-str, .chat-num) {
+	color: #ffb592;
+}
+[data-palette='tp3'] .cover {
+	--h: calc(245 + var(--t) * 30);
+	background:
+		radial-gradient(120% 90% at 85% 0%, hsl(var(--h) 60% 22%) 0%, transparent 60%),
+		radial-gradient(90% 80% at 0% 100%, hsl(calc(var(--h) + 20) 50% 14%) 0%, transparent 70%),
+		linear-gradient(160deg, hsl(var(--h) 70% 9%), var(--violet));
+}
+[data-palette='tp3'] .cover-edge {
+	stroke: hsl(var(--h) 70% 82% / 0.2);
+}
+[data-palette='tp3'] .cover-node {
+	fill: hsl(var(--h) 70% 86% / 0.75);
+}
+[data-palette='tp3'] .cover-signal {
+	stroke: var(--yellow);
+	filter: drop-shadow(0 0 3px rgb(255 255 28 / 0.6));
+}
+[data-palette='tp3'] .cover-hub {
+	fill: var(--yellow);
+	filter: drop-shadow(0 0 5px rgb(255 255 28 / 0.55));
+}
+[data-palette='tp3'] .tower-cover {
+	--tower-lit: 0.75;
+	--tower-dim: 0.2;
+	background:
+		radial-gradient(70% 55% at 66% 6%, hsl(254 45% 30% / 0.45), transparent 70%),
+		linear-gradient(180deg, hsl(254 45% 11%) 0%, hsl(254 70% 6%) 70%, #05001a 100%);
+}
+[data-palette='tp3'] .tower-tier {
+	fill: hsl(254 22% 15%);
+}
+[data-palette='tp3'] .tower-tier-alt {
+	fill: hsl(254 22% 13%);
+}
+[data-palette='tp3'] .tower-window {
+	fill: hsl(254 60% 5%);
+}
+[data-palette='tp3'] .tower-light {
+	fill: var(--yellow);
+}
+[data-palette='tp3'] .tower-fog {
+	background:
+		radial-gradient(40% 28% at 30% 28%, rgb(196 186 255 / 0.09), transparent 70%),
+		radial-gradient(35% 24% at 72% 18%, rgb(196 186 255 / 0.08), transparent 70%),
+		radial-gradient(55% 18% at 50% 44%, rgb(196 186 255 / 0.05), transparent 70%);
+}
+[data-palette='tp3'] .tower-glyph {
+	color: rgb(214 206 255);
 }

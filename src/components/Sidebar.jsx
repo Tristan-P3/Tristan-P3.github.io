@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Icon } from './Icons.jsx';
+import PaletteSwitch from './PaletteSwitch.jsx';
 
 export default function Sidebar({ resume, site }) {
 	const parts = resume.headline.split('|').map((p) => p.trim()).filter(Boolean);
@@ -34,16 +35,19 @@ export default function Sidebar({ resume, site }) {
 
 			<Timeline resume={resume} />
 
-			<ul className="links">
-				{links.map((l) => (
-					<li key={l.label}>
-						<a href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
-							<Icon name={l.icon} />
-							{l.label}
-						</a>
-					</li>
-				))}
-			</ul>
+			<div className="side-foot">
+				<ul className="links">
+					{links.map((l) => (
+						<li key={l.label}>
+							<a href={l.href} target={l.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+								<Icon name={l.icon} />
+								{l.label}
+							</a>
+						</li>
+					))}
+				</ul>
+				<PaletteSwitch />
+			</div>
 		</header>
 	);
 }
