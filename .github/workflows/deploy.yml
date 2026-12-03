@@ -2,6 +2,8 @@
 # Runs on every push to main, on the 1st of each month (to pick up CV changes made on
 # rxresu.me), and on demand from the Actions tab ("Run workflow").
 name: Deploy
+# Title every run "Deploy" instead of the latest commit message.
+run-name: Deploy
 
 on:
   push:
