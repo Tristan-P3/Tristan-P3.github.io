@@ -1,0 +1,36 @@
+# Builds the site and publishes it to the gh-pages branch (what GitHub Pages serves).
+# Runs on every push to main, on the 1st of each month (to pick up CV changes made on
+# rxresu.me), and on demand from the Actions tab ("Run workflow").
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 5 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # `npm run build` first syncs the CV from rxresu.me (see scripts/sync-resume.mjs).
+      - run: npm run build
+      # Only commits when the built site actually changed, so quiet days leave no trace.
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
