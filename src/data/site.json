@@ -1,0 +1,54 @@
+{
+	"rxresume": "https://rx.cv/trisse",
+	"tagline": "I enjoy building both user interfaces and backend systems, exploring the overlap between design and engineering. Whatever I build, I try to see it through the eyes of the people who will use it.",
+	"photo": "/media/profile.webp",
+	"cv": "",
+	"featured": "Thesis",
+	"chats": {
+		"Thesis": {
+			"ask": "Which projects does Anna manage?",
+			"query": "MATCH (:Person {name: 'Anna'})-[:MANAGES]->(p) RETURN p",
+			"answer": "3 rows · answered on-device, nothing sent"
+		}
+	},
+	"projects": [
+		{
+			"name": "Helldodger",
+			"eyebrow": "Unity · Course project",
+			"description": "A 2D survival game where you dodge waves of enemies using only one button.",
+			"tags": ["Unity", "2D", "Course project"],
+			"video": "/media/helldodger.mp4",
+			"poster": "/media/helldodger.webp",
+			"pixelArt": true,
+			"link": "https://tayberry.itch.io/helldodger",
+			"cta": "Play on itch.io"
+		},
+		{
+			"name": "Tree Surgeon",
+			"eyebrow": "Unity · Course project",
+			"description": "A 3D roguelike where you chop down trees to get better at chopping down trees.",
+			"tags": ["Unity", "3D", "Roguelike", "Course project"],
+			"video": "/media/tree-surgeon.mp4",
+			"poster": "/media/tree-surgeon.webp",
+			"link": "https://tayberry.itch.io/tree-surgeon",
+			"cta": "Play on itch.io"
+		},
+		{
+			"name": "Pale Man Gets a Tan",
+			"eyebrow": "Godot · GMTK Game Jam",
+			"description": "Made with a team for the GMTK Game Jam. Travel through space by jumping between planets.",
+			"tags": ["Godot", "3D", "Game jam", "Team"],
+			"video": "/media/pale-man.mp4",
+			"poster": "/media/pale-man.webp",
+			"link": "https://henkehedstrom.itch.io/paleman",
+			"cta": "Play on itch.io"
+		},
+		{
+			"name": "Tower of Babel",
+			"eyebrow": "Godot · TBC",
+			"description": "TBC",
+			"tags": ["Godot"],
+			"cover": "tower"
+		}
+	]
+}

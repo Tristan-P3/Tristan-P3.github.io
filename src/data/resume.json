@@ -1,0 +1,443 @@
+{
+	"basics": {
+		"name": "Tristan Peetre",
+		"headline": "Software Engineer | Fullstack Development | Java · Python · React",
+		"email": "tpeetre@gmail.com",
+		"phone": "",
+		"location": "Lund",
+		"website": {
+			"url": "https://tristan-p3.github.io/",
+			"label": ""
+		},
+		"customFields": [
+			{
+				"id": "019d6c1e-74c2-76c8-bddc-58ca9681e25f",
+				"icon": "github-logo",
+				"text": "github.com/Tristan-P3",
+				"link": "https://github.com/Tristan-P3"
+			},
+			{
+				"id": "019e92e8-d050-7565-9cba-0ff555323dfd",
+				"icon": "linkedin-logo",
+				"text": "linkedin.com/in/tristan-p/",
+				"link": "https://www.linkedin.com/in/tristan-p/"
+			}
+		]
+	},
+	"summary": {
+		"title": "",
+		"icon": "",
+		"columns": 1,
+		"hidden": false,
+		"showHeading": true,
+		"keepTogether": false,
+		"startOnNewPage": false,
+		"content": "<p data-resume-whitespace=\"preserve\">MSc Software Engineer (Lund University, 2025) with hands-on experience in fullstack web development and IoT integration at miThings. Built a locally deployed LLM-based chatbot as my Master&#39;s Thesis, read the Project for more information. Skilled in Java, Python, React, and SQL, and eager to expand into Go, Kubernetes, and cloud platforms such as AWS and Azure. Passionate about building performant, privacy-conscious software.</p>"
+	},
+	"sections": {
+		"profiles": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": []
+		},
+		"experience": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019d6c38-8c6c-73f0-af30-37bd6973efca",
+					"hidden": false,
+					"company": "miThings",
+					"position": "Software Engineer",
+					"location": "Lund‎",
+					"period": "Mar 2026 – Present",
+					"dates": {
+						"start": "2026-03",
+						"end": null,
+						"present": true
+					},
+					"website": {
+						"url": "",
+						"label": "",
+						"inlineLink": false
+					},
+					"description": "<ul><li><p>Refactored and standardized a React web application interfacing with REST APIs for real-time sensor data, improving code consistency and maintainability across a platform serving 10 000+ customer devices.</p></li><li><p>Prevented firmware-to-sensor communication failures from reaching production by designing and executing functional and backend integration tests for gateway devices within Agile sprint cycles, safeguarding data integrity across the company&#39;s IoT platform. Set up, maintained, and extended GitHub Actions pipelines to automate build and integration flows, and leveraged AI-assisted development tools throughout the workflow to accelerate debugging, code review and test case generation.</p></li></ul><p></p>",
+					"roles": []
+				}
+			]
+		},
+		"education": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019d6c23-380d-770d-bd03-985984963bfe",
+					"hidden": false,
+					"school": "LTH, Faculty of Engineering",
+					"degree": "",
+					"area": "MSc in Engineering, Information and Communication Engineering Technologies",
+					"grade": "",
+					"location": "Lund University",
+					"period": "Aug 2019 – Aug 2025",
+					"dates": {
+						"start": "2019-08",
+						"end": "2025-08",
+						"present": false
+					},
+					"website": {
+						"url": "",
+						"label": "",
+						"inlineLink": false
+					},
+					"description": "<ul><li><p>Department of Computer Science · Specialization: Software</p></li><li><p>Master's Thesis: Developed a locally deployed LLM-based chatbot for secure interaction with a graph database.</p></li><li><p>Core Coursework: Concurrent Programming, Multicore Programming, Computer Vision, Artificial Intelligence, Computer Security, Web Security, Patent and Intellectual Property Rights.</p></li></ul><p></p>"
+				}
+			]
+		},
+		"projects": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019e92ed-df30-711e-a48a-1e59aead0822",
+					"hidden": false,
+					"name": "LLM-Based Chatbot for Secure Graph Database Interaction (Master's Thesis)",
+					"period": "2025",
+					"dates": {
+						"start": "2025",
+						"end": null,
+						"present": false
+					},
+					"website": {
+						"url": "",
+						"label": "",
+						"inlineLink": false
+					},
+					"description": "<ul><li><p data-resume-whitespace=\"preserve\">Fine-tuned and locally deployed Large Language Models using Unsloth, enabling fully offline natural-language interaction with a graph database and eliminating any data exposure to external APIs or cloud infrastructure.</p></li><li><p>Developed a backend architecture to translate natural language user queries into optimised Neo4j graph database queries, enforcing strict data-privacy protocols to ensure all interactions remained entirely air-gapped from external services.</p></li><li><p>Optimized local model performance and inference efficiency to run effectively within hardware constraints without relying on external cloud APIs.</p></li></ul><p>Stack: Python, Neo4j, Ollama.</p><p></p>"
+				},
+				{
+					"id": "019e931d-8de8-74df-a424-1924306a2c27",
+					"hidden": false,
+					"name": "Asynchronous Discord Automation Bot (Personal Project)",
+					"period": "",
+					"dates": {
+						"start": null,
+						"end": null,
+						"present": false
+					},
+					"website": {
+						"url": "",
+						"label": "",
+						"inlineLink": false
+					},
+					"description": "<p>Developed an event-driven Python application utilizing asynchronous programming to manage real-time media playback and concurrent user interactions.</p><p>Integrated OpenRouter&#39;s REST API to stream LLM-generated responses directly into Discord channels, providing conversational context continuity across sessions.</p><p>Implemented structured exception handling and token validation to manage API rate limits and maintain application uptime across multiple servers.</p>"
+				}
+			]
+		},
+		"skills": {
+			"title": "",
+			"icon": "",
+			"columns": 6,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019d6c47-8386-7218-8b3d-ab0f0a1788a5",
+					"hidden": false,
+					"icon": "coffee",
+					"iconColor": "",
+					"name": "Java",
+					"proficiency": "",
+					"level": 4,
+					"keywords": []
+				},
+				{
+					"id": "019d6c48-a363-707b-8510-c33f82ec7272",
+					"hidden": false,
+					"icon": "path",
+					"iconColor": "",
+					"name": "Python",
+					"proficiency": "",
+					"level": 4,
+					"keywords": []
+				},
+				{
+					"id": "019d6c49-1b13-756e-af1d-b6b810ba0abb",
+					"hidden": false,
+					"icon": "file-c",
+					"iconColor": "",
+					"name": "C",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019d6c4a-8abc-750d-b8df-8c2a32d4faa0",
+					"hidden": false,
+					"icon": "file-cpp",
+					"iconColor": "",
+					"name": "C++",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019ed062-5b5f-70f8-8a96-246199d37ca5",
+					"hidden": false,
+					"icon": "gear-fine",
+					"iconColor": "",
+					"name": "Rust",
+					"proficiency": "",
+					"level": 1,
+					"keywords": []
+				},
+				{
+					"id": "019d6c4b-c24c-774d-b1ae-f3e65692a692",
+					"hidden": false,
+					"icon": "code-simple",
+					"iconColor": "",
+					"name": "JavaScript",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019d6c4b-27c5-73f8-895a-644b7707f843",
+					"hidden": false,
+					"icon": "code",
+					"iconColor": "",
+					"name": "HTML",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e91da-580b-76d1-8b01-186657495575",
+					"hidden": false,
+					"icon": "code",
+					"iconColor": "",
+					"name": "PHP",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e91da-af5d-746e-a2d3-2bdea98de06f",
+					"hidden": false,
+					"icon": "code",
+					"iconColor": "",
+					"name": "CSS",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019d6c4c-f768-7648-bd13-0c94e9561956",
+					"hidden": false,
+					"icon": "database",
+					"iconColor": "",
+					"name": "SQL",
+					"proficiency": "",
+					"level": 4,
+					"keywords": []
+				},
+				{
+					"id": "019d6c4d-3efb-740d-95da-b123d59aa3b2",
+					"hidden": false,
+					"icon": "git-branch",
+					"iconColor": "",
+					"name": "Git",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e91db-3a09-76de-86f1-292abaccdc5b",
+					"hidden": false,
+					"icon": "brackets-round",
+					"iconColor": "",
+					"name": "TypeScript",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e91db-5dfe-7289-9640-c4ee800ff173",
+					"hidden": false,
+					"icon": "angular-logo",
+					"iconColor": "",
+					"name": "AngularJS",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e91db-790f-717a-b44a-debc25fac416",
+					"hidden": false,
+					"icon": "code-simple",
+					"iconColor": "",
+					"name": "React",
+					"proficiency": "",
+					"level": 3,
+					"keywords": []
+				},
+				{
+					"id": "019e92fc-586e-748c-a883-433fb2aad755",
+					"hidden": false,
+					"icon": "code-block",
+					"iconColor": "",
+					"name": "VS Code",
+					"proficiency": "",
+					"level": 5,
+					"keywords": []
+				},
+				{
+					"id": "019ed068-0ce4-736b-9c72-0c5bc04e64d0",
+					"hidden": false,
+					"icon": "fish",
+					"iconColor": "",
+					"name": "Docker",
+					"proficiency": "",
+					"level": 1,
+					"keywords": []
+				},
+				{
+					"id": "019e92fc-b5af-713e-8d8c-35687309efab",
+					"hidden": false,
+					"icon": "github-logo",
+					"iconColor": "",
+					"name": "Copilot",
+					"proficiency": "",
+					"level": 4,
+					"keywords": []
+				},
+				{
+					"id": "019e92fc-fcd3-71ee-8cbe-95d38f3da83a",
+					"hidden": false,
+					"icon": "asterisk",
+					"iconColor": "",
+					"name": "Claude Code",
+					"proficiency": "",
+					"level": 5,
+					"keywords": []
+				}
+			],
+			"keywordLayout": "inline",
+			"layout": "default"
+		},
+		"languages": {
+			"title": "",
+			"icon": "",
+			"columns": 2,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019d6c27-30e3-758a-8017-b09d756a82f8",
+					"hidden": false,
+					"language": "Swedish",
+					"fluency": "Native",
+					"level": 0
+				},
+				{
+					"id": "019d6c29-4c2b-71f8-a97b-79ef8fda65f2",
+					"hidden": false,
+					"language": "English",
+					"fluency": "Fluent",
+					"level": 0
+				}
+			]
+		},
+		"interests": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": [
+				{
+					"id": "019d6c3c-22b2-75df-bae4-359c75a0d8dd",
+					"hidden": false,
+					"icon": "game-controller",
+					"iconColor": "",
+					"name": "Game Development - As a creative outlet",
+					"keywords": []
+				},
+				{
+					"id": "019d6c3d-91ec-747b-af60-2320876a028e",
+					"hidden": false,
+					"icon": "film-slate",
+					"iconColor": "",
+					"name": "Film & TV - Passionate about storytelling",
+					"keywords": []
+				}
+			]
+		},
+		"awards": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": []
+		},
+		"certifications": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": []
+		},
+		"publications": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": []
+		},
+		"volunteer": {
+			"title": "",
+			"icon": "",
+			"columns": 1,
+			"hidden": false,
+			"showHeading": true,
+			"keepTogether": false,
+			"startOnNewPage": false,
+			"items": []
+		}
+	},
+	"customSections": []
+}
