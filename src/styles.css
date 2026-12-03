@@ -92,7 +92,9 @@ img, video {
 .eyebrow,
 .chips,
 .entry-period,
-.button {
+.button,
+.shuriken-score,
+.shuriken-hint {
 	font-family: var(--mono);
 	font-weight: 400;
 }
@@ -297,6 +299,108 @@ img, video {
 .swatch-tp3 {
 	--a: var(--violet);
 	--b: var(--yellow);
+}
+
+/* ---------- Shuriken: a tiny keepy-uppy under the CV button (Shuriken.jsx) ---------- */
+/* The slot takes the free space between the CV button and the links, up to a point. */
+.shuriken-slot {
+	flex: 1 1 0;
+	min-height: 0;
+	max-height: 320px;
+	padding-top: clamp(24px, 4.5vh, 40px);
+	container-type: size;
+}
+.shuriken {
+	position: relative;
+	overflow: hidden;
+	width: min(100%, 300px);
+	height: 100%;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+	touch-action: manipulation;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+}
+.shuriken:focus-visible {
+	border-radius: var(--radius);
+}
+/* Not enough room left on a short screen: no game, rather than a squashed one. */
+@container (height < 150px) {
+	.shuriken {
+		display: none;
+	}
+}
+/* The zone it can be flicked from (--zone: its share of the height, ZONE in Shuriken.jsx);
+   brighter while a flick would count. */
+.shuriken-zone {
+	position: absolute;
+	inset: calc((1 - var(--zone)) * 100%) 0 0;
+	border-top: 1px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+	background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+.shuriken[data-ready='true'] .shuriken-zone {
+	background: var(--accent-soft);
+}
+/* This run, and the best run under it, in the top-left corner. The shuriken bounces off them. */
+.shuriken-score {
+	position: absolute;
+	top: 9px;
+	left: 13px;
+	display: grid;
+	gap: 2px;
+	font-size: 13px;
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+.shuriken-count {
+	color: var(--accent);
+	transition: color 0.2s;
+}
+.shuriken-best {
+	color: var(--muted);
+}
+/* Dropped: the run's count stays a moment, greyed out, before it goes back to 0. */
+.shuriken-slot[data-mode='dropped'] .shuriken-count {
+	color: var(--muted);
+}
+/* Beside the shuriken where it rests, in the middle of the zone. */
+.shuriken-hint {
+	position: absolute;
+	top: calc((1 - var(--zone) / 2) * 100%);
+	left: calc(50% + 26px);
+	translate: 0 -50%;
+	white-space: nowrap;
+	font-size: 11.5px;
+	color: var(--muted);
+	pointer-events: none;
+}
+.shuriken-star {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: var(--text);
+	pointer-events: none;
+	will-change: transform;
+}
+.shuriken-star svg {
+	display: block;
+}
+/* Back in the zone after a drop (and on load). */
+.shuriken-slot[data-mode='idle'] .shuriken-star svg {
+	animation: shuriken-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes shuriken-in {
+	from {
+		opacity: 0;
+		transform: scale(0.5);
+	}
 }
 
 /* ---------- Panels ---------- */
@@ -1122,6 +1226,15 @@ html:has(.modal[open]) {
 		order: 4;
 		min-height: 0;
 		padding-top: 32px;
+	}
+	/* The game moves to the end of the page, at a fixed size. */
+	.shuriken-slot {
+		order: 5;
+		grid-column: 1 / -1;
+		height: 250px;
+		max-height: none;
+		padding: 0 0 clamp(32px, 6vh, 48px);
+		container-type: normal;
 	}
 	.entry {
 		grid-template-columns: minmax(0, 1fr);

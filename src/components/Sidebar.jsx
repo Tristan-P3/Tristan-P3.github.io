@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { Icon } from './Icons.jsx';
 import PaletteSwitch from './PaletteSwitch.jsx';
+import Shuriken from './Shuriken.jsx';
 
 export default function Sidebar({ resume, site }) {
 	const parts = resume.headline.split('|').map((p) => p.trim()).filter(Boolean);
@@ -34,6 +35,8 @@ export default function Sidebar({ resume, site }) {
 			</div>
 
 			<Timeline resume={resume} />
+
+			<Shuriken />
 
 			<div className="side-foot">
 				<ul className="links">

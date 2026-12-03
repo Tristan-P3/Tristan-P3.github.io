@@ -21,6 +21,7 @@ npm run dev        # http://localhost:5173, updates live as you edit
 | Look and feel | `src/styles.css` |
 | MonoMix, your own font | `public/fonts/monomix/` |
 | Contact link icons (Bootstrap Icons, MIT) | `src/components/Icons.jsx` |
+| The shuriken game under the CV button (its speeds and sizes are at the top) | `src/components/Shuriken.jsx` |
 
 ### Keeping the CV in sync with rxresu.me
 
