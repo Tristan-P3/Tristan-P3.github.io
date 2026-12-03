@@ -404,7 +404,8 @@ img, video {
 }
 
 /* ---------- Panels ---------- */
-/* Tiles rise in one after another on load, then the toolbox. */
+/* The projects label and tiles rise in one after another on load, then the toolbox. */
+.projects .label,
 .tile,
 .toolbox {
 	animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
@@ -605,6 +606,9 @@ img, video {
 }
 
 /* ---------- Projects: one grid of visual tiles, the first one featured ---------- */
+.projects .label {
+	margin-bottom: 12px;
+}
 .bento {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);

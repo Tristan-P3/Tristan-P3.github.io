@@ -11,8 +11,8 @@ import { Chips } from './Toolbox.jsx';
 export default function Projects({ projects }) {
 	const [open, setOpen] = useState(null);
 	return (
-		<section aria-labelledby="projects-title">
-			<h2 id="projects-title" className="sr-only">Projects</h2>
+		<section className="projects" aria-labelledby="projects-title">
+			<h2 id="projects-title" className="label">Projects</h2>
 			<ul className="bento">
 				{projects.map((p, i) => (
 					<Tile key={p.name} p={p} i={i} featured={i === 0 && projects.length > 2} onOpen={() => setOpen(p)} />
